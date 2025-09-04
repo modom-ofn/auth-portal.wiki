@@ -15,7 +15,7 @@ Based on community feedback and upcoming needs, this roadmap outlines planned fe
 
 ## 🛠️ Roadmap by Version
 
-### v2.0.6 — Provider Abstraction & Emby Connect
+### v2.0.1 — Provider Abstraction & Emby Connect
 **Goals**
 - Finalize clean provider interface for login flows.
 - Add **Emby Connect** support alongside Plex.
@@ -28,7 +28,7 @@ Based on community feedback and upcoming needs, this roadmap outlines planned fe
 
 ---
 
-### v2.0.7 — MFA Phase 1 (TOTP) + Session Hardening
+### v2.0.2 — MFA Phase 1 (TOTP) + Session Hardening
 **Goals**
 - Add **TOTP**-based MFA (Google Authenticator, Authy, 1Password, etc.).
 - Harden session and authentication endpoints.
@@ -42,7 +42,7 @@ Based on community feedback and upcoming needs, this roadmap outlines planned fe
 
 ---
 
-### v2.0.8 — Admin UI + Config Store
+### v2.0.3 — Admin UI + Config Store
 **Goals**
 - Provide a simple web interface for runtime configuration.
 - Persist config in DB (instead of environment variables only).
@@ -55,7 +55,7 @@ Based on community feedback and upcoming needs, this roadmap outlines planned fe
 
 ---
 
-### v2.0.9 — RBAC (Roles & Permissions) + LDAP Group Mapping
+### v2.0.4 — RBAC (Roles & Permissions) + LDAP Group Mapping
 **Goals**
 - Introduce RBAC for fine-grained access control.
 - Support LDAP group → role mapping.
@@ -68,7 +68,7 @@ Based on community feedback and upcoming needs, this roadmap outlines planned fe
 
 ---
 
-### v2.0.10 — Security Hardening Pass + Public Deployment Guide
+### v2.0.5 — Security Hardening Pass + Public Deployment Guide
 **Goals**
 - First-class hardening profile + public deployment documentation.
 
