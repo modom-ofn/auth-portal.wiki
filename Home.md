@@ -2,27 +2,25 @@
 
 Based on community feedback and upcoming needs, this roadmap outlines planned features, phases, and priorities.
 
+Support for **Emby Connect** is not viable at this time due to lack of vendor provided API that supports their proprietary auth.
 ---
 
-## 📌 Feature Requests
-- ✅ Support for **Emby Connect**
-- ✅ Integration with **2FA / MFA** (TOTP, WebAuthn in future)
-- ✅ Additional **security hardening** for public deployments
-- ✅ **Admin UI** for runtime configuration management
-- ✅ **RBAC** (Role-Based Access Control)
+## Feature Requests
+-  Integration with **2FA / MFA** (TOTP, WebAuthn in future)
+-  Additional **security hardening** for public deployments
+-  **Admin UI** for runtime configuration management
+-  **RBAC** (Role-Based Access Control)
 
 ---
 
-## 🛠️ Roadmap by Version
+## Roadmap by Version
 
-### v2.0.1 — Provider Abstraction & Emby Connect
+### v2.0.1 — Provider Abstraction
 **Goals**
 - Finalize clean provider interface for login flows.
-- Add **Emby Connect** support alongside Plex.
 
 **Key Deliverables**
 - Unified `MediaProvider` interface.
-- Emby Connect provider implementation.
 - Normalized `/whoami` response.
 - DB schema to support multi-provider identities.
 
@@ -83,7 +81,7 @@ Based on community feedback and upcoming needs, this roadmap outlines planned fe
 
 ---
 
-## 🔐 Cross-Cutting Concerns
+## Cross-Cutting Concerns
 - Standardized environment variables for providers, MFA, and RBAC.
 - Structured JSON logging + audit trail for admin actions.
 - CI/CD with dependency scanning and automated OWASP ZAP baseline.
@@ -91,20 +89,19 @@ Based on community feedback and upcoming needs, this roadmap outlines planned fe
 
 ---
 
-## 📅 Development Sequence
+## Development Sequence
 1. Provider refactor (no behavior change).
-2. Emby Connect provider.
-3. Session hardening & CSRF protections.
-4. MFA (TOTP).
-5. Config store + Admin UI.
-6. RBAC core & middleware.
-7. Security hardening + docs.
-8. (Optional) LDAP group sync.
-9. (Optional) WebAuthn support.
+2. Session hardening & CSRF protections.
+3. MFA (TOTP).
+4. Config store + Admin UI.
+5. RBAC core & middleware.
+6. Security hardening + docs.
+7. (Optional) LDAP group sync.
+8. (Optional) WebAuthn support.
 
 ---
 
-## ⚠️ Risks & Mitigations
+## Risks & Mitigations
 - **Breaking flows** → Feature flags for new providers.
 - **MFA lockouts** → Recovery codes + documented recovery path.
 - **Proxy misconfiguration** → Trusted proxy settings + sample configs.
@@ -112,7 +109,7 @@ Based on community feedback and upcoming needs, this roadmap outlines planned fe
 
 ---
 
-## ✅ Success Criteria
+## Success Criteria
 - Users can log in with Plex, Emby, or Jellyfin.
 - MFA available (opt-in, later mandatory if configured).
 - Admin UI can modify settings without redeploys.
