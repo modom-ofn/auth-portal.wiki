@@ -15,7 +15,7 @@ Support for **Emby Connect** is not viable at this time due to lack of vendor pr
 
 ## Roadmap by Version
 
-### v2.0.1 — Provider Abstraction
+### v2.0.1 — Provider Abstraction (Published 2025-09-20)
 **Goals**
 - Finalize clean provider interface for login flows.
 
