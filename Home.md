@@ -26,7 +26,7 @@ Support for **Emby Connect** is not viable at this time due to lack of vendor pr
 
 ---
 
-### v2.0.2 — MFA Phase 1 (TOTP) + Session Hardening
+### v2.0.2 — MFA Phase 1 (TOTP) + Session Hardening (Published 2025-10-6)
 **Goals**
 - Add **TOTP**-based MFA (Google Authenticator, Authy, 1Password, etc.).
 - Harden session and authentication endpoints.
