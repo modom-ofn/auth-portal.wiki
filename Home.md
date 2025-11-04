@@ -51,6 +51,9 @@ Support for **Emby Connect** is not viable at this time due to lack of vendor pr
 - Minimal Admin UI (General, Providers, Security, MFA).
 - Bootstrap admin account via env var.
 
+**Last Minute Addition by Request**
+- Add OAuth2/OIDC authorization server functionality (Issue #11)
+
 ---
 
 ### v2.0.4 — RBAC (Roles & Permissions) + LDAP Group Mapping
