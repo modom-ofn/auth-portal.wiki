@@ -40,7 +40,7 @@ Support for **Emby Connect** is not viable at this time due to lack of vendor pr
 
 ---
 
-### v2.0.3 — Admin UI + Config Store
+### v2.0.3 — Admin UI + Config Store (Published 2025-11-9)
 **Goals**
 - Provide a simple web interface for runtime configuration.
 - Persist config in DB (instead of environment variables only).
