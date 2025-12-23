@@ -56,7 +56,7 @@ Support for **Emby Connect** is not viable at this time due to lack of vendor pr
 
 ---
 
-### v2.0.4 — RBAC (Roles & Permissions) + LDAP Group Mapping
+### v2.0.4 — RBAC (Roles & Permissions) + LDAP Group Mapping (90% work completed in Dev branch)
 **Goals**
 - Introduce RBAC for fine-grained access control.
 - Support LDAP group → role mapping.
