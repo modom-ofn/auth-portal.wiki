@@ -3,6 +3,7 @@
 Based on community feedback and upcoming needs, this roadmap outlines planned features, phases, and priorities.
 
 Support for **Emby Connect** is not viable at this time due to lack of vendor provided API that supports their proprietary auth.
+
 ---
 
 ## Current Feature Requests
