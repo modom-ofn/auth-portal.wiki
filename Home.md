@@ -6,34 +6,14 @@ Support for **Emby Connect** is not viable at this time due to lack of vendor pr
 
 ---
 
-## Current Feature Requests
--  **RBAC** (Role-Based Access Control)
-
----
-
 ## Roadmap by Version
-
-### v2.0.5 — RBAC (Roles & Permissions) + LDAP Group Mapping (90% work completed in Dev branch)
-**Goals**
-- Introduce RBAC for fine-grained access control.
-- Support LDAP group → role mapping.
-
-**Key Deliverables**
-- Roles, permissions, and user-role DB tables.
-- Middleware to enforce permissions.
-- Seed roles: `admin`, `viewer`, `user`.
-- Optional LDAP group synchronization.
-
----
 
 ### v2.0.6 — Security Hardening Pass + Public Deployment Guide
 **Goals**
-- First-class hardening profile + public deployment documentation.
+- First-class hardening profile (99% complete already)
+- Public deployment documentation.
 
 **Key Deliverables**
-- Proxy-aware request validation (trusted CIDRs).
-- Global + per-IP rate limits.
-- Rotating JWT signing keys with grace period.
 - Distroless/scratch Docker image, non-root runtime.
 - Prometheus metrics & health probes.
 - Public deployment guide (NGINX/Traefik examples).
@@ -65,4 +45,4 @@ Support for **Emby Connect** is not viable at this time due to lack of vendor pr
 
 ---
 
-*Last updated: March 2026*
+*Last updated: April 2026*
