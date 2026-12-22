@@ -1,48 +1,74 @@
-# Auth-Portal Roadmap
+# AuthPortal roadmap
 
-Based on community feedback and upcoming needs, this roadmap outlines planned features, phases, and priorities.
+Updated December 22, 2026 · [Latest reviewed release — v2.0.8](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.8) · [Open issues](https://github.com/modom-ofn/auth-portal/issues)
 
-Support for **Emby Connect** is not viable at this time due to lack of vendor provided API that supports their proprietary auth.
+**Next up:** Make it easier to request access from Emby and Jellyfin, finish the public deployment guide, and test a PostgreSQL migration before version 15 reaches end of support.
 
----
+Unchecked items are proposed work. Their order reflects priority, and release versions will be assigned after testing. **PostgreSQL hardening remains optional.**
 
-## Roadmap by Version
+## Delivered through v2.0.8
 
-### v2.0.6 — Security Hardening Pass + Public Deployment Guide
-**Goals**
-- First-class hardening profile (99% complete already)
-- Public deployment documentation.
+- [x] Plex, Emby, and Jellyfin sign-in, optional TOTP MFA, and recovery codes.
+- [x] Admin-managed settings, role-based access control, app permissions, LDAP sync, OAuth/OIDC, and audit history.
+- [x] Liveness, readiness, and startup probes at `/healthz`, `/readyz`, and `/startupz`.
+- [x] Separate AMD64 and ARM64 release scans, software inventories, checksums, and published security reports.
+- [x] Official PostgreSQL 15.20 in the standard Compose template, an opt-in hardened build, and automated database upgrade, restore, and rollback tests.
 
-**Key Deliverables**
-- Distroless/scratch Docker image, non-root runtime.
-- Prometheus metrics & health probes.
-- Public deployment guide (NGINX/Traefik examples).
+**Upgrading from v2.0.7?** Follow [the application-only upgrade](https://github.com/modom-ofn/auth-portal/blob/v2.0.8/docs/upgrade-2.0.8.md). Keep your existing database, volume, credentials, and keys. v2.0.8 requires no schema migration, PostgreSQL upgrade, or new environment variables.
 
----
+## Next priorities
 
-## Cross-Cutting Concerns
-- Standardized environment variables for providers, MFA, and RBAC.
-- Structured JSON logging + audit trail for admin actions.
-- CI/CD with dependency scanning and automated OWASP ZAP baseline.
-- Documentation for setup, recovery, and proxy integration.
+### 1. Make access requests discoverable
 
----
+[Issue #17 — Emby/Jellyfin unauthorized user experience](https://github.com/modom-ofn/auth-portal/issues/17)
 
-## Risks & Mitigations
-- **Breaking flows** → Feature flags for new providers.
-- **MFA lockouts** → Recovery codes + documented recovery path.
-- **Proxy misconfiguration** → Trusted proxy settings + sample configs.
-- **Secrets sprawl** → Centralized config store, encrypted at rest.
+People without a local Emby or Jellyfin account may never reach the page that offers an access request. They need a way to ask for an account before signing in.
 
----
+- [ ] Show **Request access** in the Emby and Jellyfin login dialog when an administrator has configured a destination. Hide it when there is no destination.
+- [ ] Keep failed sign-in messages generic. Test unknown accounts, incorrect passwords, valid sign-ins, and MFA on desktop and mobile.
+- [ ] Verify that Plex users who sign in without access still reach the existing request page.
 
-## Success Criteria
-- Users can log in with Plex, Emby, or Jellyfin.
-- MFA available (opt-in, later mandatory if configured).
-- Admin UI can modify settings without redeploys.
-- RBAC prevents unauthorized changes.
-- Secure defaults suitable for public exposure.
+### 2. Keep PostgreSQL deployments current
 
----
+[PostgreSQL security notes](https://github.com/modom-ofn/auth-portal/blob/v2.0.8/docs/postgresql-security.md) · [Database workflow](https://github.com/modom-ofn/auth-portal/blob/main/.github/workflows/postgres.yml) · [Optional Compose override](https://github.com/modom-ofn/auth-portal/blob/v2.0.8/compose.postgres-hardened.yml)
 
-*Last updated: April 2026*
+- [ ] **Review weekly scan results.** Track outstanding Perl, Kerberos, and libxml2 findings by package and fixed version. Compare the official and optional images on both architectures. Record the scan date and image digest alongside each result.
+- [ ] **Test patched images before updating pins.** Exercise fresh installation, existing volumes, backup and restore, and rollback for both deployment options. Verify sign-in and persistent data after restart.
+- [ ] **Reduce database privileges.** Test a restricted application role separately from setup and migration privileges. Document which permissions are required at startup and how existing installations can revert.
+- [ ] **Document external PostgreSQL.** Provide a certificate-verified TLS example, a credential rotation procedure, and a checklist for backup and monitoring access on private networks.
+
+Keep the standard Compose path available. Switching to the hardened image must remain an explicit operator choice. Document file ownership, networking, and recovery checks before recommending a switch.
+
+### 3. Finish the public deployment guide
+
+- [ ] Publish working NGINX and Traefik examples covering HTTPS, forwarded headers, trusted proxies, secure cookies, and the public OAuth issuer.
+- [ ] Add a deployment checklist for restricting direct access to the application port and keeping PostgreSQL and LDAP private.
+- [ ] Validate provider sign-in, redirects, MFA recovery, logout, and OAuth callbacks behind each proxy. Include troubleshooting steps for redirect loops and rejected cookies.
+
+## Plan ahead — PostgreSQL 15 retirement
+
+PostgreSQL 15 reaches [upstream end of support on November 11, 2027](https://www.postgresql.org/support/versioning/). The dates below are suggested planning targets. The next major version is still open for evaluation.
+
+| Target | Work | Completion criteria |
+| --- | --- | --- |
+| Q1 2027 | Compare supported PostgreSQL versions, including 17 and 18. | Record the preferred target and test compatibility with both CPU architectures, storage paths, permissions, and backup tools. |
+| Q2 2027 | Rehearse migration on a disposable copy of a populated database. | Measure downtime, validate a logical dump and restore, and prove rollback before accepting new writes. |
+| Q3 2027 | Publish and test the migration guide. | Cover Compose, Portainer, and external databases. Verify users, roles, OAuth clients, LDAP settings, audit history, and sign-in after migration. |
+| Before November 11, 2027 | Review the default version for new deployments and notify existing operators. | Publish the supported-version policy, upgrade window, and recovery instructions. |
+
+**Migration safeguard:** Keep the original volume intact. Never point a new PostgreSQL major version at an existing PostgreSQL 15 data directory as an upgrade procedure. Treat a new database default and migration of an existing installation as separate decisions.
+
+## Backlog and suggestions
+
+- [ ] **Recovery guide.** Walk through a full restore on a clean host. Explain what an AuthPortal settings export covers and what requires a separate database backup, encryption keys, and signing material.
+- [ ] **Optional Prometheus metrics.** Start with request latency, authentication outcomes, and database availability. Keep usernames, email addresses, and tokens out of metric labels.
+- [ ] **Structured application logs.** Add an optional JSON format and verify that credentials, session cookies, and provider tokens are redacted.
+- [ ] **Automated web security checks.** Evaluate an OWASP ZAP baseline against a disposable test deployment with synthetic accounts. Review findings before making the check mandatory.
+
+## Deferred
+
+**Emby Connect** remains deferred pending a supported vendor authentication flow. Local Emby sign-in remains supported.
+
+## Release checklist
+
+For each release, verify all three providers, MFA and recovery, administrator and restricted-user permissions, database persistence, and rollback. Review both platform scans, publish upgrade notes, and move completed work above with links to the release or issue.
