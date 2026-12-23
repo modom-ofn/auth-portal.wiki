@@ -1,6 +1,6 @@
 # AuthPortal roadmap
 
-Updated December 22, 2026 · [Latest reviewed release — v2.0.8](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.8) · [Open issues](https://github.com/modom-ofn/auth-portal/issues)
+Updated December 23, 2026 · [Latest reviewed release — v2.0.8](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.8) · [Open issues](https://github.com/modom-ofn/auth-portal/issues)
 
 **Next up:** Make it easier to request access from Emby and Jellyfin, finish the public deployment guide, and test a PostgreSQL migration before version 15 reaches end of support.
 
@@ -64,6 +64,16 @@ PostgreSQL 15 reaches [upstream end of support on November 11, 2027](https://www
 - [ ] **Optional Prometheus metrics.** Start with request latency, authentication outcomes, and database availability. Keep usernames, email addresses, and tokens out of metric labels.
 - [ ] **Structured application logs.** Add an optional JSON format and verify that credentials, session cookies, and provider tokens are redacted.
 - [ ] **Automated web security checks.** Evaluate an OWASP ZAP baseline against a disposable test deployment with synthetic accounts. Review findings before making the check mandatory.
+
+### Performance Benchmarking and Resource Optimization
+
+**Goal:** Publish tested resource requirements for the application alone and for the full PostgreSQL stack. Current sizing estimates are starting points for testing, not verified minimums.
+
+- [ ] **Establish a baseline.** Record the image digest, hardware, database size, test duration and concurrency. Measure idle and active admin usage on Linux AMD64 and ARM64. Report application and PostgreSQL consumption separately.
+- [ ] **Exercise busy periods.** Test concurrent sign-ins, MFA enrollment and verification, OAuth token issuance and refresh, large LDAP syncs, simultaneous log streams, and database backup and restore on disposable data.
+- [ ] **Measure performance under limits.** Vary CPU and memory limits. Track throughput, 95th-percentile response time, errors, CPU throttling, peak memory and restarts. Verify data integrity after restore.
+- [ ] **Track growth for 7–30 days.** Monitor memory trends, database and audit history growth, transaction logs, Docker logs and retained backups. Report disk I/O and network traffic as rates over stated intervals.
+- [ ] **Validate optimizations and publish results.** Repeat the same workloads before and after each change. Document reproducible tests, supported configurations, storage assumptions and recommended headroom in the README and Docker Hub overview. Keep resource limits optional.
 
 ## Deferred
 
