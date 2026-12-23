@@ -45,6 +45,15 @@ Keep the standard Compose path available. Switching to the hardened image must r
 - [ ] Add a deployment checklist for restricting direct access to the application port and keeping PostgreSQL and LDAP private.
 - [ ] Validate provider sign-in, redirects, MFA recovery, logout, and OAuth callbacks behind each proxy. Include troubleshooting steps for redirect loops and rejected cookies.
 
+## Proposed OIDC releases
+
+These versions are tentative and subject to review. Thanks to [Undeadllama](https://github.com/Undeadllama) for the original proposals.
+
+- **v2.0.9** — Combine [login recovery and cancellation (#177)](https://github.com/modom-ofn/auth-portal/pull/177) with [configuration version checks and atomic updates (#178)](https://github.com/modom-ofn/auth-portal/pull/178) in one maintainer-led PR.
+- **v2.1.0** — Per-application media authorization and role and permission claims.
+- **v2.1.1** — Automatic role assignment based on Plex library sharing.
+- **v2.1.2** — Optional consent bypass for explicitly trusted applications.
+
 ## Plan ahead — PostgreSQL 15 retirement
 
 PostgreSQL 15 reaches [upstream end of support on November 11, 2027](https://www.postgresql.org/support/versioning/). The dates below are suggested planning targets. The next major version is still open for evaluation.
