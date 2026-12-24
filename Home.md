@@ -2,9 +2,9 @@
 
 Updated December 24, 2026 · [Latest reviewed release — v2.0.8](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.8) · [Open issues](https://github.com/modom-ofn/auth-portal/issues)
 
-**Next up:** Make it easier to request access from Emby and Jellyfin, finish the public deployment guide, and test a PostgreSQL migration before version 15 reaches end of support.
+**Next up:** Enforce single-use authenticator codes in v2.0.9. OIDC login recovery and configuration changes are tentatively scheduled for v2.0.10.
 
-Unchecked items are proposed work. Their order reflects priority, and release versions will be assigned after testing. **PostgreSQL hardening remains optional.**
+Unchecked items are pending work. Release targets may change after testing. **PostgreSQL hardening remains optional.**
 
 ## Delivered through v2.0.8
 
@@ -15,6 +15,14 @@ Unchecked items are proposed work. Their order reflects priority, and release ve
 - [x] Official PostgreSQL 15.20 in the standard Compose template, an opt-in hardened build, and automated database upgrade, restore, and rollback tests.
 
 **Upgrading from v2.0.7?** Follow [the application-only upgrade](https://github.com/modom-ofn/auth-portal/blob/v2.0.8/docs/upgrade-2.0.8.md). Keep your existing database, volume, credentials, and keys. v2.0.8 requires no schema migration, PostgreSQL upgrade, or new environment variables.
+
+## Planned v2.0.9 — TOTP replay protection
+
+[Issue #193](https://github.com/modom-ofn/auth-portal/issues/193) reports that AuthPortal can accept an authenticator code more than once during its validity window. After this change, a second sign-in may require waiting for a new code.
+
+- [ ] Enforce single use during MFA enrollment and sign-in, including simultaneous requests.
+- [ ] Preserve existing enrollments and recovery codes through an automatic database migration. No PostgreSQL upgrade or new settings are expected.
+- [ ] Verify clock drift, resets, recovery codes, restarts and upgrades from v2.0.8. Test MFA with Plex, Jellyfin, Emby and OIDC.
 
 ## Next priorities
 
@@ -49,7 +57,7 @@ Keep the standard Compose path available. Switching to the hardened image must r
 
 These versions are tentative and subject to review. Thanks to [Undeadllama](https://github.com/Undeadllama) for the original proposals.
 
-- **v2.0.9** — Combine [login recovery and cancellation (#177)](https://github.com/modom-ofn/auth-portal/pull/177) with [configuration version checks and atomic updates (#178)](https://github.com/modom-ofn/auth-portal/pull/178) in one maintainer-led PR.
+- **v2.0.10** — Combine [login recovery and cancellation (#177)](https://github.com/modom-ofn/auth-portal/pull/177) with [configuration version checks and atomic updates (#178)](https://github.com/modom-ofn/auth-portal/pull/178) in one maintainer-led PR.
 - **v2.1.0** — Per-application media authorization and role and permission claims.
 - **v2.1.1** — Automatic role assignment based on Plex library sharing.
 - **v2.1.2** — Optional consent bypass for explicitly trusted applications.
