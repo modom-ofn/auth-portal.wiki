@@ -1,6 +1,6 @@
 # AuthPortal roadmap
 
-Updated December 23, 2026 · [Latest reviewed release — v2.0.8](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.8) · [Open issues](https://github.com/modom-ofn/auth-portal/issues)
+Updated December 24, 2026 · [Latest reviewed release — v2.0.8](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.8) · [Open issues](https://github.com/modom-ofn/auth-portal/issues)
 
 **Next up:** Make it easier to request access from Emby and Jellyfin, finish the public deployment guide, and test a PostgreSQL migration before version 15 reaches end of support.
 
@@ -70,9 +70,13 @@ PostgreSQL 15 reaches [upstream end of support on November 11, 2027](https://www
 ## Backlog and suggestions
 
 - [ ] **Recovery guide.** Walk through a full restore on a clean host. Explain what an AuthPortal settings export covers and what requires a separate database backup, encryption keys, and signing material.
-- [ ] **Optional Prometheus metrics.** Start with request latency, authentication outcomes, and database availability. Keep usernames, email addresses, and tokens out of metric labels.
-- [ ] **Structured application logs.** Add an optional JSON format and verify that credentials, session cookies, and provider tokens are redacted.
 - [ ] **Automated web security checks.** Evaluate an OWASP ZAP baseline against a disposable test deployment with synthetic accounts. Review findings before making the check mandatory.
+
+### Dashboards, Monitoring and Observability
+
+- [ ] **Built-in admin dashboard.** Build on existing health probes, audit history and live logs to show sign-ins, sessions, MFA and OIDC activity, database health, backups, LDAP syncs and resource use without extra services.
+- [ ] **Optional integrations.** Offer Prometheus metrics, a sample Grafana dashboard and redacted JSON logs. Keep personal identifiers and secrets out of metric labels.
+- [ ] **Optional alerts.** Evaluate webhooks, Discord and email for sign-in failure spikes, outages, failed jobs and sustained resource pressure.
 
 ### Performance Benchmarking and Resource Optimization
 
