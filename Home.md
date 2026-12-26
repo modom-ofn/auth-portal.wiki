@@ -1,12 +1,31 @@
 # AuthPortal roadmap
 
-Updated December 24, 2026 · [Latest reviewed release — v2.0.8](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.8) · [Open issues](https://github.com/modom-ofn/auth-portal/issues)
+Updated December 26, 2026 · [Latest release — v2.0.9](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.9) · [Upgrade guide](https://github.com/modom-ofn/auth-portal/blob/v2.0.9/docs/upgrade-2.0.9.md) · [Open issues](https://github.com/modom-ofn/auth-portal/issues)
 
-**Next up:** Enforce single-use authenticator codes in v2.0.9. OIDC login recovery and configuration changes are tentatively scheduled for v2.0.10.
+**Next proposed release:** v2.0.10 would improve [OIDC login recovery and configuration integrity](#proposed-oidc-releases).
 
 Unchecked items are pending work. Release targets may change after testing. **PostgreSQL hardening remains optional.**
 
-## Delivered through v2.0.8
+## Released in v2.0.9 — MFA security
+
+[PR #194](https://github.com/modom-ofn/auth-portal/pull/194) · [Release notes and security reports](https://github.com/modom-ofn/auth-portal/releases/tag/v2.0.9)
+
+- [x] **Single-use authenticator codes.** AuthPortal records each accepted time step in PostgreSQL. Only one simultaneous request can succeed, even across multiple application instances. This resolves [issue #193](https://github.com/modom-ofn/auth-portal/issues/193).
+- [x] **Local QR generation.** AuthPortal generates the setup image in memory. The browser no longer sends the enrollment secret to an external QR service. Manual entry remains available.
+- [x] **Enrollment and recovery.** AuthPortal saves enrollment verification and recovery codes together. If you just enrolled or signed in, wait for a fresh authenticator code or use an unused recovery code.
+- [x] **Secret scanning.** Release scans cover changes since the previous stable version. A separate [weekly audit](https://github.com/modom-ofn/auth-portal/blob/v2.0.9/docs/historical-secret-scan-review.md) checks repository history.
+
+### Upgrading from v2.0.8
+
+Update only the application to `modomofn/auth-portal:v2.0.9`. Startup adds a nullable MFA counter automatically. Existing enrollments and recovery codes remain valid. No new environment settings or PostgreSQL version change is required.
+
+1. Back up PostgreSQL and configuration. Confirm the migration account can alter `user_mfa`.
+2. Drain all older application instances before switching. Allow the previous code validity window to expire before reopening sign-in (90 seconds with the default settings).
+3. Close old enrollment tabs and clear any cached enrollment pages and scripts at your reverse proxy. Verify readiness, sign-in, MFA and admin access.
+
+See the [upgrade and rollback guide](https://github.com/modom-ofn/auth-portal/blob/v2.0.9/docs/upgrade-2.0.9.md) for deployment commands and guidance on existing secrets. Rolling back restores the previous QR service behavior and removes replay protection.
+
+## Earlier releases through v2.0.8
 
 - [x] Plex, Emby, and Jellyfin sign-in, optional TOTP MFA, and recovery codes.
 - [x] Admin-managed settings, role-based access control, app permissions, LDAP sync, OAuth/OIDC, and audit history.
@@ -15,14 +34,6 @@ Unchecked items are pending work. Release targets may change after testing. **Po
 - [x] Official PostgreSQL 15.20 in the standard Compose template, an opt-in hardened build, and automated database upgrade, restore, and rollback tests.
 
 **Upgrading from v2.0.7?** Follow [the application-only upgrade](https://github.com/modom-ofn/auth-portal/blob/v2.0.8/docs/upgrade-2.0.8.md). Keep your existing database, volume, credentials, and keys. v2.0.8 requires no schema migration, PostgreSQL upgrade, or new environment variables.
-
-## Planned v2.0.9 — TOTP replay protection
-
-[Issue #193](https://github.com/modom-ofn/auth-portal/issues/193) reports that AuthPortal can accept an authenticator code more than once during its validity window. After this change, a second sign-in may require waiting for a new code.
-
-- [ ] Enforce single use during MFA enrollment and sign-in, including simultaneous requests.
-- [ ] Preserve existing enrollments and recovery codes through an automatic database migration. No PostgreSQL upgrade or new settings are expected.
-- [ ] Verify clock drift, resets, recovery codes, restarts and upgrades from v2.0.8. Test MFA with Plex, Jellyfin, Emby and OIDC.
 
 ## Next priorities
 
@@ -38,7 +49,7 @@ People without a local Emby or Jellyfin account may never reach the page that of
 
 ### 2. Keep PostgreSQL deployments current
 
-[PostgreSQL security notes](https://github.com/modom-ofn/auth-portal/blob/v2.0.8/docs/postgresql-security.md) · [Database workflow](https://github.com/modom-ofn/auth-portal/blob/main/.github/workflows/postgres.yml) · [Optional Compose override](https://github.com/modom-ofn/auth-portal/blob/v2.0.8/compose.postgres-hardened.yml)
+[PostgreSQL security notes](https://github.com/modom-ofn/auth-portal/blob/v2.0.9/docs/postgresql-security.md) · [Database workflow](https://github.com/modom-ofn/auth-portal/blob/main/.github/workflows/postgres.yml) · [Optional Compose override](https://github.com/modom-ofn/auth-portal/blob/v2.0.9/compose.postgres-hardened.yml)
 
 - [ ] **Review weekly scan results.** Track outstanding Perl, Kerberos, and libxml2 findings by package and fixed version. Compare the official and optional images on both architectures. Record the scan date and image digest alongside each result.
 - [ ] **Test patched images before updating pins.** Exercise fresh installation, existing volumes, backup and restore, and rollback for both deployment options. Verify sign-in and persistent data after restart.
